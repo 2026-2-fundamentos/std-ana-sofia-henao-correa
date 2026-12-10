@@ -1,18 +1,14 @@
+from pathlib import Path
+import pandas as pd
+
+
 def pregunta_11():
-    """
-    En `data/tbl1.tsv`, cada valor de la columna `c0` aparece en varias
-    filas, una por cada letra de la columna `c4`. Construya un DataFrame con
-    una fila por cada valor de `c0`, en orden ascendente, y las columnas `c0`
-    y `c4`. En `c4`, escriba las letras de ese `c0` ordenadas alfabéticamente
-    y separadas por comas.
-
-    Ejemplo del formato de la respuesta:
-
-            c0       c4
-        0    0    b,f,g
-        1    1    a,c,f
-        2    2  a,c,e,f
-        ...
-    """
-
-    raise NotImplementedError
+    """Construya una tabla que contenga `c0` y una lista separada por ',' de los valores de `c4` para `tbl1.tsv`."""
+    path = Path(__file__).resolve().parents[1] / "data" / "tbl1.tsv"
+    df = pd.read_csv(path, sep="\t")
+    result = (
+        df.sort_values("c4")
+        .groupby("c0", as_index=False)["c4"]
+        .apply(lambda s: ",".join(s))
+    )
+    return result

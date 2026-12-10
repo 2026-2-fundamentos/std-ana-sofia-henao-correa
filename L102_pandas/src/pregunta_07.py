@@ -1,16 +1,9 @@
+from pathlib import Path
+import pandas as pd
+
+
 def pregunta_07():
-    """
-    Usando `data/tbl0.tsv`, sume los valores de la columna `c2` para cada
-    categoría de la columna `c1`. Retorne una Serie de Pandas cuyo índice son
-    las categorías, en orden alfabético, y cuyos valores son las sumas.
-
-    Ejemplo del formato de la respuesta:
-
-        c1
-        A    37
-        B    36
-        C    27
-        ...
-    """
-
-    raise NotImplementedError
+    """Calcule la suma de la columna `c2` por cada letra de la columna `c1` de `tbl0.tsv`."""
+    path = Path(__file__).resolve().parents[1] / "data" / "tbl0.tsv"
+    df = pd.read_csv(path, sep="\t")
+    return df.groupby("c1")["c2"].sum()
